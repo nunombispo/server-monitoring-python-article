@@ -1,0 +1,29 @@
+servers:
+  - name: prd-dokku
+    host: XX.XX.XX.XX
+    user: root
+    key_file: id_rsa
+    services:
+      - docker
+
+  - name: prd-ghost
+    host: XX.XX.XX.XX
+    user: root
+    key_file: id_rsa
+    services:
+      - docker
+
+  - name: prd-n8n
+    host: XX.XX.XX.XX
+    user: root
+    key_file: id_rsa
+    services:
+      - docker
+
+thresholds:
+  cpu_load_factor: 2.0 # Alert if load > cores × 2
+  memory_percent: 85
+  disk_percent: 25
+
+alerts:
+  ntfy_topic: "myapp-monitoring" # Optional: set your ntfy.sh topic
